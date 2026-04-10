@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🚍 BusTunisia | Sousse • Monastir • Mahdia | 28 lignes + Horaires complets</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Chart.js pour graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-bus-alt fa-fw"></i>
+                <span class="brand-text">BUS<span class="highlight">TUNISIA</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#lignes">📋 28 Lignes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#horaires">⏰ Horaires Complets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#temps-reel">⚡ Temps Réel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">📞 Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== SECTION HERO ========== -->
+    <section id="accueil" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content" data-aos="fade-up">
+            <div class="row min-vh-100 align-items-center">
+                <div class="col-lg-8 mx-auto text-center text-white">
+                    <div class="hero-badge mb-3">
+                        <span class="live-pulse"></span> RÉSEAU EN TEMPS RÉEL
+                    </div>
+                    <h1 class="display-3 fw-bold mb-3">
+                        Sousse • Monastir • Mahdia
+                    </h1>
+                    <p class="lead fs-4 mb-4">
+                        <span id="totalLines">28</span> lignes actives • 
+                        <span id="totalCities">3</span> villes connectées • 
+                        <span id="dailyTrips">0</span> voyages/jour
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="#lignes" class="btn btn-primary btn-lg rounded-pill px-4">
+                            <i class="fas fa-map-marked-alt me-2"></i>Découvrir les lignes
+                        </a>
+                        <a href="#horaires" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                            <i class="fas fa-clock me-2"></i>Voir les horaires
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave-bottom">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
+                <path fill="#f0f4f8" fill-opacity="1" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ========== STATS RAPIDES ========== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <i class="fas fa-route fa-3x text-primary"></i>
+                        <h3 class="stat-number" id="statLines">28</h3>
+                        <p>Lignes disponibles</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <i class="fas fa-clock fa-3x text-primary"></i>
+                        <h3 class="stat-number">5h30 → 21h</h3>
+                        <p>Horaires quotidiens</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <i class="fas fa-bus fa-3x text-primary"></i>
+                        <h3 class="stat-number" id="statBuses">156</h3>
+                        <p>Bus en circulation</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day fa-3x text-primary"></i>
+                        <h3 class="stat-number" id="totalTrips">0</h3>
+                        <p>Voyages/jour</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION LIGNES (28 LIGNES RÉELLES) ========== -->
+    <section id="lignes" class="lignes-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marked-alt text-primary me-2"></i>
+                    Nos 28 Lignes Officielles
+                </h2>
+                <p class="section-subtitle">Réseau complet couvrant Sousse, Monastir, Mahdia et leurs interconnexions</p>
+            </div>
+
+            <!-- Filtres -->
+            <div class="filter-buttons mb-4" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Toutes</button>
+                <button class="filter-btn" data-filter="sousse">🇹🇳 Sousse</button>
+                <button class="filter-btn" data-filter="monastir">🌊 Monastir</button>
+                <button class="filter-btn" data-filter="mahdia">🏖️ Mahdia</button>
+                <button class="filter-btn" data-filter="inter">🔄 Inter-villes</button>
+                <button class="filter-btn" data-filter="express">⚡ Express</button>
+            </div>
+
+            <!-- Tableau des lignes -->
+            <div class="table-responsive" data-aos="fade-up">
+                <table class="table lignes-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ligne</th>
+                            <th>Itinéraire</th>
+                            <th>Zone</th>
+                            <th>Fréquence</th>
+                            <th>Temps trajet</th>
+                            <th>Nbre voyages/jour</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lignesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION HORAIRES COMPLETS PAR LIGNE ========== -->
+    <section id="horaires" class="horaires-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-white">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    Horaires Complets par Ligne
+                </h2>
+                <p class="section-subtitle text-white-50">Tous les départs de la journée • Aller & Retour</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="horaires-card">
+                        <h4><i class="fas fa-bus me-2"></i> Sélectionnez une ligne</h4>
+                        <select id="selectLigneHoraires" class="form-select horaire-select mt-3">
+                            <option value="0">L001 : Sousse Centre ↔ Kala Kebira</option>
+                            <option value="1">L002 : Port Kantaoui ↔ Hammam Sousse</option>
+                            <option value="2">L003 : Université Sousse ↔ Hôpital Sahloul</option>
+                            <option value="3">L004 : Sousse Jawhara ↔ Sahloul 2</option>
+                            <option value="4">L005 : Gare SNCF Sousse ↔ Khezama Est</option>
+                            <option value="5">L006 : Monastir Centre ↔ Aéroport Habib Bourguiba</option>
+                            <option value="6">L007 : Monastir ↔ Skanes</option>
+                            <option value="7">L008 : Mahdia Centre ↔ Mahdia Corniche</option>
+                            <option value="8">L009 : Mahdia ↔ Hiboun</option>
+                            <option value="9">L010 : EXPRESS Sousse ↔ Monastir</option>
+                            <option value="10">L011 : EXPRESS Monastir ↔ Mahdia</option>
+                            <option value="11">L012 : DIRECT Sousse ↔ Mahdia</option>
+                            <option value="12">L013 : Sousse ↔ Chott Meriem</option>
+                            <option value="13">L014 : Monastir ↔ Moknine</option>
+                            <option value="14">L015 : Mahdia ↔ Rejiche</option>
+                            <option value="15">L016 : Sousse ↔ Enfidha</option>
+                            <option value="16">L017 : Bouficha ↔ Sousse</option>
+                            <option value="17">L018 : Ksibet El Mediouni ↔ Monastir</option>
+                            <option value="18">L019 : Sousse ↔ Kalâa Kebira</option>
+                            <option value="19">L020 : Monastir ↔ Bekalta</option>
+                            <option value="20">L021 : Mahdia ↔ Chebba</option>
+                            <option value="21">L022 : Sousse ↔ M'saken</option>
+                            <option value="22">L023 : Monastir ↔ Ouerdanine</option>
+                            <option value="23">L024 : Mahdia ↔ Melloulèche</option>
+                            <option value="24">L025 : Sousse ↔ Akouda</option>
+                            <option value="25">L026 : Kantaoui ↔ Monastir</option>
+                            <option value="26">L027 : Kala Kebira ↔ Moknine</option>
+                            <option value="27">L028 : Jemmal ↔ Mahdia</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="horaires-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="mb-0"><i class="fas fa-info-circle"></i> <span id="selectedLineName">L001</span></h4>
+                            <span class="badge bg-primary" id="tripCount">0 voyages/jour</span>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="direction-card">
+                                    <h5><i class="fas fa-arrow-right text-success"></i> Aller</h5>
+                                    <p class="text-muted small">Temps de trajet: <strong id="allerTime">-- min</strong></p>
+                                    <div id="allerHoraires" class="horaires-list"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="direction-card">
+                                    <h5><i class="fas fa-arrow-left text-warning"></i> Retour</h5>
+                                    <p class="text-muted small">Temps de trajet: <strong id="retourTime">-- min</strong></p>
+                                    <div id="retourHoraires" class="horaires-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION TEMPS RÉEL ========== -->
+    <section id="temps-reel" class="realtime-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">
+                    <i class="fas fa-charging-station me-2"></i>
+                    Disponibilité & Trafic en Direct
+                </h2>
+                <p class="section-subtitle">Simulation intelligente mise à jour toutes les 5 secondes</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="realtime-card">
+                        <h4><i class="fas fa-bus me-2"></i> Suivi par ligne</h4>
+                        <select id="selectLigneReel" class="form-select ligne-select mt-3">
+                            <option value="0">L001 : Sousse Centre ↔ Kala Kebira</option>
+                            <option value="1">L002 : Port Kantaoui ↔ Hammam Sousse</option>
+                            <option value="2">L003 : Université Sousse ↔ Hôpital Sahloul</option>
+                            <option value="3">L004 : Sousse Jawhara ↔ Sahloul 2</option>
+                            <option value="4">L005 : Gare SNCF Sousse ↔ Khezama Est</option>
+                            <option value="5">L006 : Monastir Centre ↔ Aéroport Habib Bourguiba</option>
+                            <option value="6">L007 : Monastir ↔ Skanes</option>
+                            <option value="7">L008 : Mahdia Centre ↔ Mahdia Corniche</option>
+                            <option value="8">L009 : Mahdia ↔ Hiboun</option>
+                            <option value="9">L010 : EXPRESS Sousse ↔ Monastir</option>
+                            <option value="10">L011 : EXPRESS Monastir ↔ Mahdia</option>
+                            <option value="11">L012 : DIRECT Sousse ↔ Mahdia</option>
+                            <option value="12">L013 : Sousse ↔ Chott Meriem</option>
+                            <option value="13">L014 : Monastir ↔ Moknine</option>
+                            <option value="14">L015 : Mahdia ↔ Rejiche</option>
+                            <option value="15">L016 : Sousse ↔ Enfidha</option>
+                            <option value="16">L017 : Bouficha ↔ Sousse</option>
+                            <option value="17">L018 : Ksibet El Mediouni ↔ Monastir</option>
+                            <option value="18">L019 : Sousse ↔ Kalâa Kebira</option>
+                            <option value="19">L020 : Monastir ↔ Bekalta</option>
+                            <option value="20">L021 : Mahdia ↔ Chebba</option>
+                            <option value="21">L022 : Sousse ↔ M'saken</option>
+                            <option value="22">L023 : Monastir ↔ Ouerdanine</option>
+                            <option value="23">L024 : Mahdia ↔ Melloulèche</option>
+                            <option value="24">L025 : Sousse ↔ Akouda</option>
+                            <option value="25">L026 : Kantaoui ↔ Monastir</option>
+                            <option value="26">L027 : Kala Kebira ↔ Moknine</option>
+                            <option value="27">L028 : Jemmal ↔ Mahdia</option>
+                        </select>
+
+                        <div class="availability-meter mt-4">
+                            <div class="text-center">
+                                <div class="display-1 fw-bold" id="placesReelles">42</div>
+                                <p class="text-muted">places libres / 50</p>
+                                <div class="progress availability-progress">
+                                    <div id="progressRealTime" class="progress-bar" style="width: 84%">84%</div>
+                                </div>
+                                <div id="statusMessage" class="alert alert-success mt-3">✅ Bonne disponibilité !</div>
+                                <button id="forceRefresh" class="btn btn-primary rounded-pill px-4 mt-2">
+                                    <i class="fas fa-sync-alt me-2"></i>Actualiser
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="realtime-card">
+                        <h4><i class="fas fa-chart-line me-2"></i> Indicateurs réseau</h4>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="indicator-box">
+                                    <i class="fas fa-road fa-2x text-warning"></i>
+                                    <p class="mb-0">État du trafic</p>
+                                    <h5 id="trafficNetwork" class="text-success">🟢 Fluide</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="indicator-box">
+                                    <i class="fas fa-hourglass-half fa-2x text-info"></i>
+                                    <p class="mb-0">Prochain bus</p>
+                                    <h5><span id="nextBusMinutes">4</span> minutes</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="indicator-box">
+                                    <i class="fas fa-charging-station fa-2x text-primary"></i>
+                                    <p class="mb-0">Affluence générale</p>
+                                    <h5 id="globalAffluence">Modérée (42%)</h5>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="indicator-box">
+                                    <i class="fas fa-bus fa-2x text-success"></i>
+                                    <p class="mb-0">Bus en service</p>
+                                    <h5 id="busesActive">142</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION CONTACT ========== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-headset me-2"></i> Assistance 24/7</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nom complet</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Votre nom">
+                                <div class="invalid-feedback">Nom requis (min 2 caractères)</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="email@exemple.tn">
+                                <div class="invalid-feedback">Email valide requis</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea id="contactMsg" rows="4" class="form-control" placeholder="Votre message..."></textarea>
+                                <div class="invalid-feedback">Message requis</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill py-2">
+                                <i class="fas fa-paper-plane me-2"></i>Envoyer
+                            </button>
+                            <div id="contactFeedback" class="mt-3"></div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-info-circle me-2"></i> Informations pratiques</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                                <div><strong>Hub central</strong><br>Gare routière, Avenue Hedi Chaker, Sousse</div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-phone-alt text-primary"></i>
+                                <div><strong>Téléphone</strong><br>+216 73 210 000</div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fab fa-whatsapp text-success"></i>
+                                <div><strong>WhatsApp</strong><br>+216 55 123 456</div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-envelope text-primary"></i>
+                                <div><strong>Email</strong><br>contact@bustunisia.tn</div>
+                            </div>
+                        </div>
+                        <div class="map-mini mt-3">
+                            <iframe src="https://maps.google.com/maps?q=Sousse%2C%20Tunisia&t=&z=12&ie=UTF8&iwloc=&output=embed" width="100%" height="200" style="border-radius: 15px;" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-bus-alt"></i> BUS<span class="text-warning">TUNISIA</span></h5>
+                    <p>Réseau de transport innovant couvrant les gouvernorats de Sousse, Monastir et Mahdia.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Suivez-nous</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Newsletter</h5>
+                    <p>Recevez les alertes trafic et promotions</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Votre email">
+                        <button class="btn btn-warning">OK</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom text-center mt-4 pt-3">
+                <p class="mb-0">© 2025 BusTunisia – Tous droits réservés | Fait avec <i class="fas fa-heart text-danger"></i> pour Sousse, Monastir & Mahdia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
